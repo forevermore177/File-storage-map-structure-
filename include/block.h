@@ -71,9 +71,10 @@ public:
   friend void insert_mid(const long &pos, k_v single_data);
   friend void find_read(const long &beg, const long &end, const char newindex[]);
   friend void delete_all(const long &beg, const long &end, k_v single_data);
-  friend void split_block(const long &pos, const long &block_loc, k_v single_data);
-  friend void block_insert_front(const long &pos, const long &stloc, k_v single_data);
-  friend void block_insert_mid(const long &st_loc, k_v single_data);
+  friend void split_block(const long &pos, const long &block_loc, k_v single_data, block &oldblock);
+  friend void block_insert_front(const long &pos, const long &stloc, k_v single_data,
+                                 block &oldblock);
+  friend void block_insert_mid(const long &st_loc, k_v single_data, block &oldblock);
   friend int read_cnt();
   friend void read_idx_file(idx_loc &ans, const long &pos);
 };
@@ -81,9 +82,9 @@ void init_(k_v single_data);
 void insert_mid(const long &pos, k_v single_data);
 void find_read(const long &beg, const long &end, const char newindex[]);
 void delete_all(const long &beg, const long &end, k_v single_data);
-void split_block(const long &pos, const long &block_loc, k_v single_data);
-void block_insert_front(const long &pos, const long &stloc, k_v single_data);
-void block_insert_mid(const long &st_loc, k_v single_data);
+void split_block(const long &pos, const long &block_loc, k_v single_data, block &oldblock);
+void block_insert_front(const long &pos, const long &stloc, k_v single_data, block &oldblock);
+void block_insert_mid(const long &st_loc, k_v single_data, block &oldblock);
 int read_cnt();
 void read_idx_file(idx_loc &ans, const long &pos);
 

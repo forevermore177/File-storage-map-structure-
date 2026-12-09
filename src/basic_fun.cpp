@@ -28,8 +28,8 @@ bool cmp_find(const char idx[], const char b[]) {
   return strcmp(idx, b) > 0;  // 返回第一个可能包含目标idx的位置
 }
 
-long bin_search(const char idx[], bool (*f)(const char idx[], const char b[])) {
-  int len = read_cnt();
+long bin_search(const char idx[], bool (*f)(const char idx[], const char b[]), int cnt) {
+  int len = cnt;
   int l = 0, r = len - 1;
   long ans = sizeof(int);
   while (l <= r) {

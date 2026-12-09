@@ -10,6 +10,8 @@ void delete_idx(const char index[], int value);
 void find_idx(const char index[]);
 
 int main() {
+  std::cin.tie(nullptr);
+  std::ios::sync_with_stdio(false);
   std::string number;
   std::getline(std::cin, number);
   int n = std::stoi(number);
@@ -34,21 +36,24 @@ int main() {
 }
 
 void insert_idx(const char index[], int value) {
-  if (read_cnt() == 0) {
+  int cnt = read_cnt();
+  if (cnt == 0) {
     init_({index, value});
   }
   else {
-    long search_ans = bin_search(index, cmp_insert);
+    long search_ans = bin_search(index, cmp_insert, cnt);
     insert_mid(search_ans, {index, value});
   }
 }
 void find_idx(const char index[]) {
-  long search_beg = bin_search(index, cmp_find);
-  long search_end = bin_search(index, cmp_insert);
+  int cnt = read_cnt();
+  long search_beg = bin_search(index, cmp_find, cnt);
+  long search_end = bin_search(index, cmp_insert, cnt);
   find_read(search_beg, search_end, index);
 }
 void delete_idx(const char index[], int value) {
-  long search_beg = bin_search(index, cmp_find);
-  long search_end = bin_search(index, cmp_insert);
+  int cnt = read_cnt();
+  long search_beg = bin_search(index, cmp_find, cnt);
+  long search_end = bin_search(index, cmp_insert, cnt);
   delete_all(search_beg, search_end, {index, value});
 }

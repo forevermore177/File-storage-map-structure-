@@ -20,5 +20,5 @@ void stoc(const std::string &s, char ch[]);
 std::string ctos(const char ch[]);
 bool cmp_insert(const char idx[], const char b[]);
 bool cmp_find(const char idx[], const char b[]);
-long bin_search(const char idx[], bool (*f)(const char idx[], const char b[]));
+long bin_search(const char idx[], bool (*f)(const char idx[], const char b[]), int cnt);
 #endif

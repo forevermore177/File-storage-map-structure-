@@ -68,41 +68,36 @@ void insert_mid(const long &pos, k_v single_data) {
   block::data_file.read(curblock, target.location);
   if (strcmp(target.idx, single_data.index) > 0) {
     if (curblock.isfull()) {
-      split_block(pos, target.location, single_data);
+      split_block(pos, target.location, single_data, curblock);
     }
     else {
-      block_insert_front(pos, target.location, single_data);
+      block_insert_front(pos, target.location, single_data, curblock);
     }
   }
   else {
     if (curblock.isfull()) {
-      split_block(pos, target.location, single_data);
+      split_block(pos, target.location, single_data, curblock);
     }
     else {
-      block_insert_mid(target.location, single_data);
+      block_insert_mid(target.location, single_data, curblock);
     }
   }
 }
 
-void block_insert_front(const long &pos, const long &stloc, k_v single_data) {
+void block_insert_front(const long &pos, const long &stloc, k_v single_data, block &oldblock) {
   idx_loc new_idx(single_data.index, stloc);
   block::idx_file.update(new_idx, pos);
-  block preblock;
-  block::data_file.read(preblock, stloc);
-  preblock.insert(single_data);
-  block::data_file.update(preblock, stloc);
+  oldblock.insert(single_data);
+  block::data_file.update(oldblock, stloc);
 }
 
-void block_insert_mid(const long &st_loc, k_v single_data) {
-  block preblock;
-  block::data_file.read(preblock, st_loc);
-  preblock.insert(single_data);
-  block::data_file.update(preblock, st_loc);
+void block_insert_mid(const long &st_loc, k_v single_data, block &oldblock) {
+  oldblock.insert(single_data);
+  block::data_file.update(oldblock, st_loc);
 }
 
-void split_block(const long &pos, const long &block_loc, k_v single_data) {
-  block oldblock, newblock;
-  block::data_file.read(oldblock, block_loc);
+void split_block(const long &pos, const long &block_loc, k_v single_data, block &oldblock) {
+  block newblock;
   oldblock.volume /= 2;
   newblock.volume = maxvolume - oldblock.volume;
   for (int i = oldblock.volume; i < maxvolume; i++) {

@@ -20,6 +20,7 @@ private:
 public:
   MemoryRiver() = default;
   MemoryRiver(const string &file_name);
+  ~MemoryRiver();
 
   // 在文件末尾写入类对象t，并返回写入的位置索引index
   long write(T &t);
@@ -45,59 +46,61 @@ MemoryRiver<T>::MemoryRiver(const string &file_name) {
   if (!file) {
     std::ofstream tmp(file_name, std::ios::binary);
     tmp.close();
+    file.open(file_name, std::ios::in | std::ios::out | std::ios::binary);
   }
 }
 
 template <class T>
-long MemoryRiver<T>::write(T &t) {
-  file.open(file_name, std::ios::in | std::ios::out | std::ios::ate | std::ios::binary);
-  file.seekp(0, std::ios::end);
-  long idx = file.tellp();
-  file.write(reinterpret_cast<char *>(&t), sizeofT);
-  file.close();
-  return idx;
-}
-template <class T>
-long MemoryRiver<T>::write_pos() {
-  file.open(file_name, std::ios::in | std::ios::out | std::ios::ate | std::ios::binary);
-  file.seekp(0, std::ios::end);
-  long ans = file.tellp();
-  file.close();
-  return ans;
-}
-template <class T>
-void MemoryRiver<T>::write_cnt_(int &num) {
-  file.open(file_name, std::ios::binary | std::ios::in | std::ios::out);
-  file.seekp(0);
-  file.write(reinterpret_cast<char *>(&num), sizeof(int));
-  file.close();
-}
-template <class T>
-void MemoryRiver<T>::update(T &t, const long &index) {
-  file.open(file_name, std::ios::binary | std::ios::in | std::ios::out);
-  file.seekp(index);
-  file.write(reinterpret_cast<char *>(&t), sizeofT);
-  file.close();
-}
-template <class T>
-void MemoryRiver<T>::read(T &t, const long &index) {
-  file.open(file_name, std::ios::binary | std::ios::in | std::ios::out);
-  file.seekg(index);
-  file.read(reinterpret_cast<char *>(&t), sizeofT);
-  file.close();
-}
-template <class T>
-void MemoryRiver<T>::read_cnt_(int &num) {
-  num = 0;
-  file.open(file_name, std::ios::binary | std::ios::in | std::ios::out);
-  file.seekg(0);
-  file.read(reinterpret_cast<char *>(&num), sizeof(int));
+MemoryRiver<T>::~MemoryRiver() {
+  file.flush();
   file.close();
 }
 
 template <class T>
+long MemoryRiver<T>::write(T &t) {
+  file.clear();
+  file.seekp(0, std::ios::end);
+  long idx = file.tellp();
+  file.write(reinterpret_cast<char *>(&t), sizeofT);
+  return idx;
+}
+
+template <class T>
+long MemoryRiver<T>::write_pos() {
+  file.clear();
+  file.seekp(0, std::ios::end);
+  return file.tellp();
+}
+
+template <class T>
+void MemoryRiver<T>::write_cnt_(int &num) {
+  file.clear();
+  file.seekp(0);
+  file.write(reinterpret_cast<char *>(&num), sizeof(int));
+}
+template <class T>
+void MemoryRiver<T>::update(T &t, const long &index) {
+  file.clear();
+  file.seekp(index);
+  file.write(reinterpret_cast<char *>(&t), sizeofT);
+}
+template <class T>
+void MemoryRiver<T>::read(T &t, const long &index) {
+  file.clear();
+  file.seekg(index);
+  file.read(reinterpret_cast<char *>(&t), sizeofT);
+}
+template <class T>
+void MemoryRiver<T>::read_cnt_(int &num) {
+  num = 0;
+  file.clear();
+  file.seekg(0);
+  file.read(reinterpret_cast<char *>(&num), sizeof(int));
+}
+
+template <class T>
 void MemoryRiver<T>::Insert(const long &index, const T &t) {
-  file.open(file_name, std::ios::binary | std::ios::in | std::ios::out);
+  file.clear();
   int n = 0;
   file.seekg(0);
   file.read(reinterpret_cast<char *>(&n), sizeof(int));
@@ -111,20 +114,22 @@ void MemoryRiver<T>::Insert(const long &index, const T &t) {
     file.clear();
     file.seekg(index);
     file.read(buffer.data(), length);
+    file.clear();
     file.seekp(index + sizeofT);
     file.write(buffer.data(), length);
   }
+  file.clear();
   file.seekp(index);
   file.write(reinterpret_cast<const char *>(&t), sizeofT);
 
   n += 1;
   file.seekp(0);
   file.write(reinterpret_cast<char *>(&n), sizeof(int));
-  file.close();
+  file.clear();
 }
 template <class T>
 void MemoryRiver<T>::Delete(const long &index) {
-  file.open(file_name, std::ios::binary | std::ios::in | std::ios::out);
+  file.clear();
   int n = 0;
   file.seekg(0);
   file.read(reinterpret_cast<char *>(&n), sizeof(int));
@@ -138,13 +143,14 @@ void MemoryRiver<T>::Delete(const long &index) {
     file.clear();
     file.seekg(index + sizeofT);
     file.read(buffer.data(), length);
+    file.clear();
     file.seekp(index);
     file.write(buffer.data(), length);
   }
+  file.clear();
   n -= 1;
   file.seekp(0);
   file.write(reinterpret_cast<char *>(&n), sizeof(int));
-  file.close();
 }
 
 #endif  // BPT_MEMORYRIVER_HPP
