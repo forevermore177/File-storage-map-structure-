@@ -67,6 +67,7 @@ public:
     return volume == maxvolume;
   }
 
+  friend void init_(k_v single_data);
   friend void insert_mid(const long &pos, k_v single_data);
   friend void find_read(const long &beg, const long &end, const char newindex[]);
   friend void delete_all(const long &beg, const long &end, k_v single_data);
@@ -76,6 +77,7 @@ public:
   friend int read_cnt();
   friend void read_idx_file(idx_loc &ans, const long &pos);
 };
+void init_(k_v single_data);
 void insert_mid(const long &pos, k_v single_data);
 void find_read(const long &beg, const long &end, const char newindex[]);
 void delete_all(const long &beg, const long &end, k_v single_data);

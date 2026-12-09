@@ -51,6 +51,15 @@ void block::insert(k_v single_data) {
   volume++;
 }
 
+void init_(k_v single_data) {
+  block firstblock(single_data);
+  int num = 1;
+  block::idx_file.read_cnt_(num);
+  block::data_file.write(firstblock);
+  idx_loc firstidx(single_data.index, 0L);
+  block::idx_file.write(firstidx);
+}
+
 void insert_mid(const long &pos, k_v single_data) {
   idx_loc target;
   block::idx_file.read(target, pos);
