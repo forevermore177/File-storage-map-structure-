@@ -47,12 +47,17 @@ void insert_idx(const char index[], int value) {
 }
 void find_idx(const char index[]) {
   int cnt = read_cnt();
+  if (cnt == 0) {
+    std::cout << "null\n";
+    return;
+  }
   long search_beg = bin_search(index, cmp_find, cnt);
   long search_end = bin_search(index, cmp_insert, cnt);
   find_read(search_beg, search_end, index);
 }
 void delete_idx(const char index[], int value) {
   int cnt = read_cnt();
+  if (cnt == 0) return;
   long search_beg = bin_search(index, cmp_find, cnt);
   long search_end = bin_search(index, cmp_insert, cnt);
   delete_all(search_beg, search_end, {index, value});

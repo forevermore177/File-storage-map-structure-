@@ -1,6 +1,7 @@
 
 #include "../include/block.h"
 
+#include <algorithm>
 #include <cstddef>
 #include <cstring>
 #include <iostream>
@@ -130,6 +131,8 @@ void find_read(const long &beg, const long &end, const char newindex[]) {
     return;
   }
   bool flag = false;
+  // 保证了块内有序，但未保证跨块单调！
+  std::vector<int> vals;
   for (long p = beg; p <= end; p += sizeof(idx_loc)) {
     idx_loc cur_i;
     block cur_b;
@@ -137,27 +140,26 @@ void find_read(const long &beg, const long &end, const char newindex[]) {
     block::data_file.read(cur_b, cur_i.location);
     for (int i = 0; i < cur_b.volume; i++) {
       if (strcmp(cur_b.data[i].index, newindex) == 0) {
+        vals.push_back(cur_b.data[i].value);
         if (!flag) {
-          std::cout << cur_b.data[i].value;
           flag = true;
-        }
-        else {
-          std::cout << ' ' << cur_b.data[i].value;
         }
       }
       else if (flag) {
-        std::cout << '\n';
-        return;
+        break;
       }
     }
   }
-  if (flag) {
-    std::cout << '\n';
+  if (vals.empty()) {
+    std::cout << "null\n";
     return;
   }
-  else {
-    std::cout << "null\n";
+  std::sort(vals.begin(), vals.end());
+  for (size_t i = 0; i < vals.size(); i++) {
+    if (i != 0) std::cout << ' ';
+    std::cout << vals[i];
   }
+  std::cout << '\n';
 }
 
 void delete_all(const long &beg, const long &end, k_v single_data) {
