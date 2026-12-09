@@ -58,7 +58,7 @@ void init_(k_v single_data) {
   block::idx_file.write_cnt_(num);
   long write_loc = block::data_file.write(firstblock);
   idx_loc firstidx(single_data.index, write_loc);
-  block::idx_file.write(firstidx);
+  block::idx_file.update(firstidx, sizeof(int));  // 固定写 count 之后的第一格
 }
 
 void insert_mid(const long &pos, k_v single_data) {
