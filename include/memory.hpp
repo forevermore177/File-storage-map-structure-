@@ -61,8 +61,9 @@ template <class T>
 long MemoryRiver<T>::write_pos() {
   file.open(file_name, std::ios::in | std::ios::out | std::ios::ate | std::ios::binary);
   file.seekp(0, std::ios::end);
+  long ans = file.tellp();
   file.close();
-  return file.tellp();
+  return ans;
 }
 template <class T>
 void MemoryRiver<T>::write_cnt_(int &num) {
