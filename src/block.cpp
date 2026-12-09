@@ -189,3 +189,7 @@ void delete_all(const long &beg, const long &end, k_v single_data) {
     }
   }
 }
+
+void read_idx_file(idx_loc &ans, const long &pos) {
+  block::idx_file.read(ans, pos);
+}

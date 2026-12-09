@@ -83,6 +83,7 @@ void split_block(const long &pos, const long &block_loc, k_v single_data);
 void block_insert_front(const long &pos, const long &stloc, k_v single_data);
 void block_insert_mid(const long &st_loc, k_v single_data);
 int read_cnt();
+void read_idx_file(idx_loc &ans, const long &pos);
 
 inline MemoryRiver<idx_loc> block::idx_file("idx");
 inline MemoryRiver<block> block::data_file("data");
