@@ -6,11 +6,12 @@
 #include <iostream>
 
 bool operator>(const k_v &a, const k_v &b) {
-  if (strcmp(a.index, b.index) == 0) {
+  int res = strcmp(a.index, b.index);
+  if (res == 0) {
     return a.value > b.value;
   }
   else {
-    return strcmp(a.index, b.index) > 0;
+    return res > 0;
   }
 }
 bool operator==(const k_v &a, const k_v &b) {
@@ -54,9 +55,9 @@ void block::insert(k_v single_data) {
 void init_(k_v single_data) {
   block firstblock(single_data);
   int num = 1;
-  block::idx_file.read_cnt_(num);
-  block::data_file.write(firstblock);
-  idx_loc firstidx(single_data.index, 0L);
+  block::idx_file.write_cnt_(num);
+  long write_loc = block::data_file.write(firstblock);
+  idx_loc firstidx(single_data.index, write_loc);
   block::idx_file.write(firstidx);
 }
 
